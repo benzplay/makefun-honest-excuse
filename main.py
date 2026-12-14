@@ -16,8 +16,12 @@ def validate(candidate):
         raise SystemExit("trim the excuse before telling it")
     if len(candidate.splitlines()) != 1:
         raise SystemExit("an honest excuse gets exactly one line")
-    if any(ord(char) < 32 for char in candidate):
+    if "\t" in candidate:
+        raise SystemExit("no tabs in the excuse, spaces only")
+    if any(ord(char) < 32 or ord(char) == 127 for char in candidate):
         raise SystemExit("no control characters in the excuse")
+    if not candidate.isascii():
+        raise SystemExit("plain ASCII only, the excuse needs no accents")
     if "  " in candidate:
         raise SystemExit("single spaces only, the task force insists")
     if not 1 <= len(candidate) <= MAX_CHARS:
